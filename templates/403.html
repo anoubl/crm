@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Accès refusé{% endblock %}
+{% block content %}
+<div class="card-soft p-4 p-md-5">
+  <p class="screen-id">403</p>
+  <h1 class="h3 mt-2">Accès refusé</h1>
+  <p class="text-secondary mb-4">Votre rôle ne permet pas d'ouvrir cette fonctionnalité.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-crm" href="{% url 'accounts:home' %}">Retour à l'accueil</a>
+  {% else %}
+    <a class="btn btn-crm" href="{% url 'accounts:login' %}">Se connecter</a>
+  {% endif %}
+</div>
+{% endblock %}

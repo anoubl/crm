@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CRM{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/crm.css' %}">
+</head>
+<body>
+  {% if user.is_authenticated %}
+  <nav class="navbar navbar-expand-lg navbar-crm mb-4">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="{% url 'accounts:home' %}">CRM Relation Client</a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'accounts:home' %}">Accueil</a>
+          </li>
+          {% if user.est_commercial or user.est_responsable %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'contacts:list' %}">Contacts</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'contacts:archive_list' %}">Archives</a>
+          </li>
+          {% endif %}
+          {% if user.est_commercial %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'contacts:client_create' %}">Nouveau client</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'contacts:prospect_create' %}">Nouveau prospect</a>
+          </li>
+          {% endif %}
+          {% if user.est_admin %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'accounts:user_list' %}">Comptes</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'accounts:user_create' %}">Nouveau compte</a>
+          </li>
+          {% endif %}
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <span class="navbar-text">
+            {{ user.first_name }} {{ user.last_name }}
+            <span class="badge text-bg-light">{{ user.get_role_display }}</span>
+          </span>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-light btn-sm" type="submit">Déconnexion</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+  {% endif %}
+
+  <main class="container pb-5">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container app-footer pb-4">
+    Gestion de la relation client — accès selon le rôle connecté.
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Restaurer un contact — CRM{% endblock %}
+{% block content %}
+<div class="page-header">
+  <p class="screen-id">{{ screen_id }}</p>
+  <h1>Restaurer {{ contact.prenom }} {{ contact.nom }}</h1>
+</div>
+<div class="card-soft p-4 col-lg-7">
+  <p>Le contact reviendra dans la liste active. Son historique d'interactions est conservé.</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-success" type="submit">Confirmer la restauration</button>
+    <a class="btn btn-outline-secondary" href="{% url 'contacts:detail' contact.pk %}">Annuler</a>
+  </form>
+</div>
+{% endblock %}

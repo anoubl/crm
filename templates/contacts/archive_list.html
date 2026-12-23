@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Contacts archivés — CRM{% endblock %}
+{% block content %}
+<div class="page-header">
+  <p class="screen-id">{{ screen_id }}</p>
+  <h1>Contacts archivés</h1>
+  <p class="text-secondary mb-0">Les données et l'historique restent consultables.</p>
+</div>
+<form class="card-soft p-3 mb-3" method="get">
+  <div class="row g-2">
+    <div class="col-md-9"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Nom, prénom, e-mail ou entreprise"></div>
+    <div class="col-md-3"><button class="btn btn-outline-secondary w-100" type="submit">Rechercher</button></div>
+  </div>
+</form>
+<div class="card-soft p-3">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Contact</th><th>Type</th><th>E-mail</th><th>Entreprise</th><th></th></tr></thead>
+      <tbody>
+        {% for contact in contacts %}
+        <tr>
+          <td><a href="{% url 'contacts:detail' contact.pk %}">{{ contact.prenom }} {{ contact.nom }}</a></td>
+          <td>{{ contact.get_type_contact_display }}</td>
+          <td>{{ contact.email }}</td>
+          <td>{{ contact.entreprise|default:"—" }}</td>
+          <td class="text-end">
+            {% if user.est_commercial %}
+              <a href="{% url 'contacts:restore' contact.pk %}">Restaurer</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-secondary">Aucun contact archivé.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Statut du compte — CRM{% endblock %}
+{% block content %}
+<div class="page-header">
+  <p class="screen-id">{{ screen_id }}</p>
+  <h1>{% if account.is_active %}Désactiver{% else %}Réactiver{% endif %} le compte</h1>
+</div>
+<div class="card-soft p-4 col-lg-7">
+  <p>Compte : <strong>{{ account.username }}</strong> — {{ account.first_name }} {{ account.last_name }}</p>
+  {% if account.is_active %}
+    <p>Le compte ne pourra plus se connecter. Les données associées sont conservées.</p>
+  {% else %}
+    <p>Le compte pourra de nouveau se connecter avec son rôle actuel.</p>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {% if account.is_active %}
+      <input type="hidden" name="action" value="deactivate">
+      <button class="btn btn-danger" type="submit">Confirmer la désactivation</button>
+    {% else %}
+      <input type="hidden" name="action" value="activate">
+      <button class="btn btn-success" type="submit">Confirmer la réactivation</button>
+    {% endif %}
+    <a class="btn btn-outline-secondary" href="{% url 'accounts:user_detail' account.pk %}">Annuler</a>
+  </form>
+</div>
+{% endblock %}

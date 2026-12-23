@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Connexion — CRM{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <div class="row justify-content-center w-100">
+    <div class="col-md-6 col-lg-5">
+      <div class="card-soft p-4 p-md-5">
+        <p class="screen-id">E-ACC-01</p>
+        <h1 class="h3 mt-2">Connexion</h1>
+        <p class="text-secondary">Identifiez-vous pour accéder au CRM.</p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+          {% endif %}
+          <div class="mb-3">
+            <label class="form-label required-mark" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+          </div>
+          <div class="mb-4">
+            <label class="form-label required-mark" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+            {{ form.password }}
+            {{ form.password.errors }}
+          </div>
+          <button class="btn btn-crm w-100" type="submit">Se connecter</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

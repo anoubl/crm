@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Statut du prospect — CRM{% endblock %}
+{% block content %}
+<div class="page-header">
+  <p class="screen-id">{{ screen_id }}</p>
+  <h1>Statut de {{ contact.prenom }} {{ contact.nom }}</h1>
+  <p class="text-secondary mb-0">Statut actuel : {{ contact.get_statut_prospect_display }}. La date de mise à jour est enregistrée automatiquement.</p>
+</div>
+<div class="card-soft p-4 col-lg-7">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_fields.html" %}
+    <div class="d-flex gap-2">
+      <button class="btn btn-crm" type="submit">Mettre à jour le statut</button>
+      <a class="btn btn-outline-secondary" href="{% url 'contacts:detail' contact.pk %}">Annuler</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

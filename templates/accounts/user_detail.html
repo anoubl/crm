@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ account.username }} — CRM{% endblock %}
+{% block content %}
+<div class="page-header">
+  <p class="screen-id">{{ screen_id }}</p>
+  <h1>{{ account.first_name }} {{ account.last_name }}</h1>
+  <p class="text-secondary mb-0">Fiche du compte {{ account.username }}</p>
+</div>
+<div class="card-soft p-4 mb-3">
+  <dl class="row mb-0">
+    <dt class="col-sm-3">Login</dt><dd class="col-sm-9">{{ account.username }}</dd>
+    <dt class="col-sm-3">E-mail</dt><dd class="col-sm-9">{{ account.email }}</dd>
+    <dt class="col-sm-3">Rôle</dt><dd class="col-sm-9">{{ account.get_role_display }}</dd>
+    <dt class="col-sm-3">Statut</dt><dd class="col-sm-9">{% if account.is_active %}Actif{% else %}Désactivé{% endif %}</dd>
+    <dt class="col-sm-3">Date de création</dt><dd class="col-sm-9">{{ account.date_joined|date:"d/m/Y H:i" }}</dd>
+  </dl>
+</div>
+<div class="d-flex flex-wrap gap-2">
+  <a class="btn btn-crm" href="{% url 'accounts:user_update' account.pk %}">Modifier</a>
+  <a class="btn btn-outline-secondary" href="{% url 'accounts:user_role' account.pk %}">Gérer le rôle et le statut</a>
+  {% if account.is_active %}
+    <a class="btn btn-outline-danger" href="{% url 'accounts:user_deactivate' account.pk %}">Désactiver</a>
+  {% else %}
+    <a class="btn btn-outline-success" href="{% url 'accounts:user_deactivate' account.pk %}">Réactiver</a>
+  {% endif %}
+  <a class="btn btn-link" href="{% url 'accounts:user_list' %}">Retour à la liste</a>
+</div>
+{% endblock %}

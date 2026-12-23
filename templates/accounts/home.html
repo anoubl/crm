@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Accueil — CRM{% endblock %}
+{% block content %}
+<div class="page-header">
+  <p class="screen-id">{{ screen_id }} · E-ACC-03</p>
+  <h1>Bonjour {{ user.first_name }}</h1>
+  <p class="text-secondary mb-0">Menu principal adapté à votre rôle : {{ user.get_role_display }}.</p>
+</div>
+
+{% if user.est_admin %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card-soft stat-card"><div class="text-secondary">Comptes</div><div class="value">{{ user_count }}</div></div></div>
+  <div class="col-md-4"><div class="card-soft stat-card"><div class="text-secondary">Actifs</div><div class="value">{{ active_users }}</div></div></div>
+  <div class="col-md-4"><div class="card-soft stat-card"><div class="text-secondary">Désactivés</div><div class="value">{{ inactive_users }}</div></div></div>
+</div>
+<div class="card-soft p-4">
+  <h2 class="h5">Administration des accès</h2>
+  <p class="text-secondary">Gérez les comptes, les rôles et la désactivation. Les données commerciales ne sont pas accessibles à l'administrateur.</p>
+  <a class="btn btn-crm" href="{% url 'accounts:user_list' %}">Ouvrir la liste des comptes</a>
+</div>
+{% else %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card-soft stat-card"><div class="text-secondary">Clients actifs</div><div class="value">{{ client_count }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card-soft stat-card"><div class="text-secondary">Prospects actifs</div><div class="value">{{ prospect_count }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card-soft stat-card"><div class="text-secondary">Prospects ouverts</div><div class="value">{{ open_prospects }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card-soft stat-card"><div class="text-secondary">Archivés</div><div class="value">{{ archived_count }}</div></div></div>
+</div>
+<div class="card-soft p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 mb-0">Contacts récents</h2>
+    <a href="{% url 'contacts:list' %}">Voir tous les contacts</a>
+  </div>
+  {% if recent_contacts %}
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Contact</th><th>Type</th><th>Entreprise</th><th>Commercial</th></tr></thead>
+      <tbody>
+        {% for contact in recent_contacts %}
+        <tr>
+          <td><a href="{% url 'contacts:detail' contact.pk %}">{{ contact.prenom }} {{ contact.nom }}</a></td>
+          <td>{{ contact.get_type_contact_display }}</td>
+          <td>{{ contact.entreprise|default:"—" }}</td>
+          <td>{{ contact.commercial_responsable.first_name }} {{ contact.commercial_responsable.last_name }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-secondary mb-0">Aucun contact actif pour le moment.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

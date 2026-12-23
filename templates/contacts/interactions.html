@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Historique — CRM{% endblock %}
+{% block content %}
+<div class="page-header d-flex flex-wrap justify-content-between gap-3">
+  <div>
+    <p class="screen-id">{{ screen_id }}</p>
+    <h1>Historique de {{ contact.prenom }} {{ contact.nom }}</h1>
+    <p class="text-secondary mb-0">Du plus récent au plus ancien. L'archivage conserve toutes les interactions.</p>
+  </div>
+  {% if user.est_commercial and not contact.est_archive %}
+    <a class="btn btn-crm align-self-start" href="{% url 'contacts:interaction_create' contact.pk %}">Ajouter une interaction</a>
+  {% endif %}
+</div>
+<div class="card-soft p-4">
+  {% for interaction in interactions %}
+    <article class="timeline-item">
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <strong>{{ interaction.objet }}</strong>
+        <span class="badge text-bg-light">{{ interaction.get_type_interaction_display }}</span>
+      </div>
+      <div class="small text-secondary mb-2">
+        {{ interaction.date_heure|date:"d/m/Y H:i" }} · {{ interaction.auteur.first_name }} {{ interaction.auteur.last_name }}
+      </div>
+      <p class="mb-0">{{ interaction.description|default:"Aucun compte rendu."|linebreaksbr }}</p>
+    </article>
+  {% empty %}
+    <p class="text-secondary mb-0">Aucune interaction pour ce contact.</p>
+  {% endfor %}
+</div>
+<p class="mt-3"><a href="{% url 'contacts:detail' contact.pk %}">Retour à la fiche</a></p>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ contact.prenom }} {{ contact.nom }} — CRM{% endblock %}
+{% block content %}
+<div class="page-header d-flex flex-wrap justify-content-between gap-3">
+  <div>
+    <p class="screen-id">{{ screen_id }}</p>
+    <h1>{{ contact.prenom }} {{ contact.nom }}</h1>
+    <p class="text-secondary mb-0">
+      {{ contact.get_type_contact_display }}
+      {% if contact.est_archive %} · <span class="badge badge-archive">Archivé</span>{% endif %}
+    </p>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card-soft p-4">
+      <h2 class="h5">Coordonnées</h2>
+      <dl class="row mb-0">
+        <dt class="col-sm-4">E-mail</dt><dd class="col-sm-8">{{ contact.email }}</dd>
+        <dt class="col-sm-4">Téléphone</dt><dd class="col-sm-8">{{ contact.telephone|default:"—" }}</dd>
+        <dt class="col-sm-4">Entreprise</dt><dd class="col-sm-8">{{ contact.entreprise|default:"—" }}</dd>
+        <dt class="col-sm-4">Adresse</dt><dd class="col-sm-8">{{ contact.adresse|default:"—" }}</dd>
+        <dt class="col-sm-4">Commercial</dt><dd class="col-sm-8">{{ contact.commercial_responsable.first_name }} {{ contact.commercial_responsable.last_name }}</dd>
+        <dt class="col-sm-4">Créé le</dt><dd class="col-sm-8">{{ contact.date_creation|date:"d/m/Y H:i" }}</dd>
+        {% if contact.est_prospect %}
+          <dt class="col-sm-4">Statut</dt><dd class="col-sm-8">{{ contact.get_statut_prospect_display }}</dd>
+          <dt class="col-sm-4">Statut mis à jour</dt><dd class="col-sm-8">{{ contact.date_maj_statut|date:"d/m/Y H:i"|default:"—" }}</dd>
+        {% endif %}
+      </dl>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-soft p-4 mb-3">
+      <h2 class="h5">Actions</h2>
+      <div class="d-grid gap-2">
+        <a class="btn btn-outline-secondary" href="{% url 'contacts:interactions' contact.pk %}">Historique des interactions</a>
+        {% if contact.est_prospect %}
+          <a class="btn btn-outline-secondary" href="{% url 'contacts:status' contact.pk %}">Modifier le statut</a>
+        {% endif %}
+        {% if user.est_commercial %}
+          <a class="btn btn-crm" href="{% url 'contacts:update' contact.pk %}">Modifier le contact</a>
+          {% if not contact.est_archive %}
+            <a class="btn btn-outline-secondary" href="{% url 'contacts:interaction_create' contact.pk %}">Ajouter une interaction</a>
+            <a class="btn btn-outline-danger" href="{% url 'contacts:archive' contact.pk %}">Archiver</a>
+          {% else %}
+            <a class="btn btn-outline-success" href="{% url 'contacts:restore' contact.pk %}">Restaurer</a>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+    <div class="card-soft p-4">
+      <h2 class="h5">Dernières interactions</h2>
+      {% for interaction in interactions %}
+        <div class="timeline-item">
+          <div class="fw-semibold">{{ interaction.objet }}</div>
+          <div class="small text-secondary">{{ interaction.get_type_interaction_display }} · {{ interaction.date_heure|date:"d/m/Y H:i" }}</div>
+        </div>
+      {% empty %}
+        <p class="text-secondary mb-0">Aucune interaction enregistrée.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<p class="mt-3"><a href="{% if contact.est_archive %}{% url 'contacts:archive_list' %}{% else %}{% url 'contacts:list' %}{% endif %}">Retour à la liste</a></p>
+{% endblock %}

@@ -1,0 +1,116 @@
+:root {
+  --crm-ink: #1c2430;
+  --crm-muted: #5c6b7a;
+  --crm-line: #e4e9ef;
+  --crm-bg: #f4f7fb;
+  --crm-card: #ffffff;
+  --crm-accent: #0f6e6b;
+  --crm-accent-dark: #0b5553;
+}
+
+body {
+  background: var(--crm-bg);
+  color: var(--crm-ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.navbar-crm {
+  background: #10232b;
+}
+
+.navbar-crm .navbar-brand,
+.navbar-crm .nav-link,
+.navbar-crm .navbar-text {
+  color: #f4f7fb;
+}
+
+.navbar-crm .nav-link:hover,
+.navbar-crm .nav-link.active {
+  color: #9fe3df;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.7rem;
+  margin-bottom: 0.25rem;
+}
+
+.screen-id {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--crm-muted);
+  background: #e8eef4;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+.card-soft {
+  background: var(--crm-card);
+  border: 1px solid var(--crm-line);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(16, 35, 43, 0.04);
+}
+
+.stat-card {
+  padding: 1.1rem 1.2rem;
+}
+
+.stat-card .value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--crm-accent-dark);
+}
+
+.btn-crm {
+  background: var(--crm-accent);
+  border-color: var(--crm-accent);
+  color: #fff;
+}
+
+.btn-crm:hover,
+.btn-crm:focus {
+  background: var(--crm-accent-dark);
+  border-color: var(--crm-accent-dark);
+  color: #fff;
+}
+
+.table thead th {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--crm-muted);
+}
+
+.badge-client { background: #1f6feb; }
+.badge-prospect { background: #b45309; }
+.badge-archive { background: #6b7280; }
+
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.timeline-item {
+  border-left: 3px solid #d5e4e3;
+  padding: 0 0 1.2rem 1rem;
+  margin-left: 0.4rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.required-mark::after {
+  content: " *";
+  color: #b42318;
+}
+
+footer.app-footer {
+  color: var(--crm-muted);
+  font-size: 0.85rem;
+}
