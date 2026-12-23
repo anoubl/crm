@@ -36,6 +36,12 @@ python manage.py runserver
 
 Ouvrez http://127.0.0.1:8000/connexion/
 
+## Déploiement Railway
+
+Le service web doit recevoir les variables `POSTGRES_*` du service Postgres. `POSTGRES_HOST` doit être le domaine privé, par exemple `postgres.railway.internal`.
+
+Au démarrage, Railway applique les migrations, collecte les fichiers statiques, crée les comptes de test, puis lance Gunicorn.
+
 ## Comptes de test
 
 | Login | Mot de passe | Rôle |
